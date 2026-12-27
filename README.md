@@ -2,12 +2,6 @@
 
 A reproduced and verified Simulink implementation of PID liquid-level control for a tank with nonlinear outflow and pump saturation.
 
-## Attribution
-The baseline model, block-diagram structure, and saturation walkthrough are based on Aleksandar Haber's tutorial:
-- [PID Control and Modeling of Nonlinear Liquid Tank in MATLAB and Simulink](https://www.youtube.com/watch?v=NdjsVxPNFJY)
-
-I built the folder layout, parameter scripts, and run notes here to keep the simulation reproducible and easy to compare across setpoint and gain changes.
-
 ## What's Being Modeled
 We want to hold the liquid height $h(t)$ in a tank (cross-sectional area $A$) at a target level $h_{\text{des}}$ by adjusting the pump flow rate $Q_{\text{in}}$.
 
@@ -16,7 +10,7 @@ We want to hold the liquid height $h(t)$ in a tank (cross-sectional area $A$) at
 - **PID controller:** $U(s) = \left(K_p + K_d s + \dfrac{K_i}{s}\right) E(s)$
 - **Pump saturation:** Clamped at $0$ on the low end (no reverse pumping) and $Q_{\max}$ on the high end (e.g., $5\text{ m}^3/\text{s}$ in the tutorial).
 
-> Practical note from the video: A raw `Derivative` block amplifies high-frequency noise. For hardware or noisy measurements, swap it for a filtered derivative $K_d \dfrac{s}{T s + 1}$.
+> Practical note: A raw `Derivative` block amplifies high-frequency noise. For hardware or noisy measurements, swap it for a filtered derivative $K_d \dfrac{s}{T s + 1}$.
 
 ## Repo Layout
 - `matlab/params_tank.m` — Tank geometry ($A$, $C$), pump limits, and PID gains
